@@ -7,7 +7,7 @@ name = "ipyk-unlock"
 dynamic = ["version"]
 description = "Minimal custom ipykernel launcher using a custom kernel subclass"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 dependencies = ["ipykernel>=7.1"]
 
 [project.optional-dependencies]
@@ -15,6 +15,7 @@ dev = ["pytest", "fastship>=0.0.6", "build>=1.0.0", "twine>=5.0.0"]
 
 [project.urls]
 Homepage = "https://github.com/fastai/ipyk-unlock"
+Documentation = "https://fastai.github.io/ipyk-unlock/"
 
 [project.scripts]
 ipyku-launcher = "ipyku_launcher:main"

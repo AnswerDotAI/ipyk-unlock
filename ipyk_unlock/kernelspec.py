@@ -24,7 +24,7 @@ def install(kernel_spec_manager: KernelSpecManager | None = None, user: bool = F
         overrides["argv"] = ipks.make_ipkernel_cmd(mod="ipyku_launcher", extra_arguments=extra_arguments)
         if display_name is None: overrides["display_name"] = "Python %i [profile=%s] (unlock)" % (sys.version_info[0], profile)
 
-    if sys.version_info >= (3, 11) and platform.python_implementation() == "CPython":
+    if platform.python_implementation() == "CPython":
         if not frozen_modules:
             overrides["argv"] = ipks.make_ipkernel_cmd(mod="ipyku_launcher", extra_arguments=extra_arguments,
                                                        python_arguments=["-Xfrozen_modules=off"])
