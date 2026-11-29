@@ -20,6 +20,8 @@ Documentation = "https://fastai.github.io/ipyk-unlock/"
 [project.scripts]
 ipyku-launcher = "ipyku_launcher:main"
 
+[project.entry-points.nbdev]
+ipyk_unlock = "ipyk_unlock._modidx:d"
 [tool.setuptools.dynamic]
 version = { attr = "ipyk_unlock.__version__" }
 
