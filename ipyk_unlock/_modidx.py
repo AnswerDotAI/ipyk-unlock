@@ -5,7 +5,10 @@ d = { 'settings': { 'branch': 'main',
                 'git_url': 'https://github.com/fastai/ipyk-unlock',
                 'doc_host': 'https://fastai.github.io',
                 'doc_baseurl': '/ipyk-unlock'},
-  'syms': { 'ipyk_unlock.kernelapp': { 'ipyk_unlock.kernelapp': ('api/kernelapp.html', 'ipyk_unlock/kernelapp.py'),
+  'syms': { 'ipyk_unlock.unlock_kernel': { 'ipyk_unlock.unlock_kernel': ('api/unlock_kernel.html', 'ipyk_unlock/unlock_kernel.py'),
+                                           'ipyk_unlock.unlock_kernel.UnlockKernel': ( 'api/unlock_kernel.html#unlockkernel',
+                                                                                       'ipyk_unlock/unlock_kernel.py')},
+            'ipyk_unlock.kernelapp': { 'ipyk_unlock.kernelapp': ('api/kernelapp.html', 'ipyk_unlock/kernelapp.py'),
                                        'ipyk_unlock.kernelapp.UnlockKernelApp': ( 'api/kernelapp.html#unlockkernelapp',
                                                                                   'ipyk_unlock/kernelapp.py'),
                                        'ipyk_unlock.kernelapp.launch_new_instance': ( 'api/kernelapp.html#launch_new_instance',
@@ -15,7 +18,6 @@ d = { 'settings': { 'branch': 'main',
                                         'ipyk_unlock.kernelspec.InstallUnlockKernelSpecApp': ( 'api/kernelspec.html#installunlockkernelspecapp',
                                                                                                'ipyk_unlock/kernelspec.py'),
                                         'ipyk_unlock.kernelspec.InstallUnlockKernelSpecApp.start': ( 'api/kernelspec.html#installunlockkernelspecapp.start',
-                                                                                                     'ipyk_unlock/kernelspec.py')},
-            'ipyk_unlock.unlock_kernel': { 'ipyk_unlock.unlock_kernel': ('api/unlock_kernel.html', 'ipyk_unlock/unlock_kernel.py'),
-                                           'ipyk_unlock.unlock_kernel.UnlockKernel': ( 'api/unlock_kernel.html#unlockkernel',
-                                                                                       'ipyk_unlock/unlock_kernel.py')}}}
+                                                                                                     'ipyk_unlock/kernelspec.py')}}}
+
+docs = {'API': ['ipyk_unlock.unlock_kernel', 'ipyk_unlock.kernelapp', 'ipyk_unlock.kernelspec']}
