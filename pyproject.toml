@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ipyk-unlock"
-dynamic = ["version"]
 description = "Minimal custom ipykernel launcher using a custom kernel subclass"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["ipykernel>=7.1"]
+version = "0.1.3"
 
 [project.optional-dependencies]
 dev = ["pytest", "fastship>=0.0.6", "build>=1.0.0", "twine>=5.0.0"]
@@ -22,9 +22,6 @@ ipyku-launcher = "ipyku_launcher:main"
 
 [project.entry-points.fastship]
 ipyk_unlock = "ipyk_unlock._modidx:d"
-[tool.setuptools.dynamic]
-version = { attr = "ipyk_unlock.__version__" }
-
 [tool.setuptools]
 packages = ["ipyk_unlock"]
 py-modules = ["ipyku_launcher"]

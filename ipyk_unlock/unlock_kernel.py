@@ -6,8 +6,8 @@ Replaces `IPythonKernel._main_asyncio_lock` with `contextlib.nullcontext()` so c
 # - title: Unlocked kernel
 
 import contextlib
+from importlib.metadata import version
 from ipykernel.ipkernel import IPythonKernel
-from . import __version__
 
 __all__ = ["UnlockKernel"]
 
@@ -15,7 +15,7 @@ __all__ = ["UnlockKernel"]
 class UnlockKernel(IPythonKernel):
     "IPython kernel subclass whose `_main_asyncio_lock` is a no-op `contextlib.nullcontext()`."
     implementation = "unlock-kernel"
-    implementation_version = __version__
+    implementation_version = version("ipyk-unlock")
     language = "python"
     language_version = "3.x"
     language_info = dict(name="python", mimetype="text/x-python", file_extension=".py", nbconvert_exporter="python")
