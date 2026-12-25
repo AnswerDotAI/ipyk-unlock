@@ -5,7 +5,7 @@ Run `ipyku-launcher install --user` (or `--sys-prefix`) from the command line, o
 # - order: 3
 # - title: Kernelspec installation
 
-import errno, platform, sys
+import platform, sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -59,9 +59,9 @@ class InstallUnlockKernelSpecApp(ipks.InstallIPythonKernelSpecApp):
         parser.add_argument("--user", action="store_true", help="Install for the current user instead of system-wide")
         parser.add_argument("--name", dest="kernel_name", default=KERNEL_NAME,
             help="Specify a name for the kernelspec. This is needed to have multiple kernels.")
-        parser.add_argument("--display-name", type=str, help="Specify the display name for the kernelspec.")
-        parser.add_argument("--profile", type=str, help="Specify an IPython profile to load.")
-        parser.add_argument("--prefix", type=str, help="Specify an install prefix for the kernelspec.")
+        parser.add_argument("--display-name", help="Specify the display name for the kernelspec.")
+        parser.add_argument("--profile", help="Specify an IPython profile to load.")
+        parser.add_argument("--prefix", help="Specify an install prefix for the kernelspec.")
         parser.add_argument("--sys-prefix", action="store_const", const=sys.prefix, dest="prefix",
             help="Install to Python's sys.prefix.")
         parser.add_argument("--env", action="append", nargs=2, metavar=("ENV", "VALUE"),
@@ -69,12 +69,9 @@ class InstallUnlockKernelSpecApp(ipks.InstallIPythonKernelSpecApp):
         parser.add_argument("--frozen-modules", action="store_true", help="Enable frozen modules for faster startup.")
         opts = parser.parse_args(self.argv)
         if opts.env: opts.env = dict(opts.env)
-        try:
-            dest = install(**vars(opts))
-        except OSError as e:
-            if e.errno == errno.EACCES:
-                print(e, file=sys.stderr)
-                if opts.user: print("Perhaps you want `sudo` or `--user`?", file=sys.stderr)
-                self.exit(1)
-            raise
+        try: dest = install(**vars(opts))
+        except PermissionError as e:
+            print(e, file=sys.stderr)
+            if not opts.user: print("Try installing with --user instead.", file=sys.stderr)
+            self.exit(1)
         print(f"Installed kernelspec {opts.kernel_name} in {dest}")
